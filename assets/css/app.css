@@ -386,17 +386,25 @@ h1, h2, h3, p { margin: 0; }
 .install-help-box b { color: var(--text); }
 
 /* App embutido (iframe) */
-.app-frame { 
-  position: fixed; 
-  top: 0; 
-  left: 0; 
-  width: 100vw; 
-  height: 100vh; 
-  z-index: 9999; 
-  background: var(--bg); 
+/* Cobre a tela toda. 100vh no celular passa da área visível (fica atrás da barra do navegador)
+   e esconde a barra de botões do app; inset: 0 + 100dvh acompanha a altura real. */
+.app-frame {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+.app-frame[hidden] { display: none; }
+/* Com o app aberto, a página de trás não rola (no iPhone a rolagem mexe na barra do navegador) */
+html:has(.view.active .app-frame:not([hidden])),
+html:has(.view.active .app-frame:not([hidden])) body { overflow: hidden; }
+/* A animação de entrada usa transform, que prenderia o app (position: fixed) dentro da página */
+.view.active:has(.app-frame:not([hidden])) { animation: none; }
 .app-frame-header {
   display: flex;
   align-items: center;
@@ -428,8 +436,9 @@ h1, h2, h3, p { margin: 0; }
 .app-frame-close:hover {
   background: var(--hover, rgba(255,255,255,.08));
 }
-.app-frame iframe { 
+.app-frame iframe {
   flex: 1;
+  min-height: 0;
   width: 100%; 
   border: none; 
   display: block; 

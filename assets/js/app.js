@@ -472,22 +472,6 @@ function renderProduct(p, cat) {
   // Oculta app frame no modo normal
   if (appFrame) appFrame.hidden = true;
 
-  // Se o produto tem app_url, mostra iframe em vez dos módulos
-  if (p.app_url) {
-    const appUrl = safeLink(p.app_url);
-    if (appUrl) {
-      const appFrame = document.getElementById('appFrame');
-      const appIframe = document.getElementById('appIframe');
-      grid.hidden = true;
-      results.hidden = true;
-      input.disabled = true;
-      if (appFrame) appFrame.hidden = false;
-      if (appIframe) appIframe.src = appUrl;
-      return;
-    }
-  }
-
-
   if (!cat || !cat.modulos || !cat.modulos.length) {
     grid.hidden = true; results.hidden = false;
     results.append(h('div', { class: 'empty' }, 'O conteúdo deste produto está sendo preparado.'));
