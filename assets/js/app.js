@@ -61,6 +61,20 @@ function safeLink(u) {
   } catch { return null; }
 }
 
+// Link de compra da vitrine com UTM, para a UTMify separar as vendas vindas da área de membros.
+// Se o link cadastrado já tiver utm_source, fica como está.
+function linkCompra(u, slug, local) {
+  const link = safeLink(u);
+  if (!link) return null;
+  const x = new URL(link);
+  if (!x.searchParams.has('utm_source')) {
+    x.searchParams.set('utm_source', 'area_membros');
+    x.searchParams.set('utm_medium', local);
+    if (slug) x.searchParams.set('utm_campaign', slug);
+  }
+  return x.href;
+}
+
 // Imagens: caminho do próprio site (assets/...) ou link http(s)
 function imgUrl(u) {
   const v = String(u || '').trim();
@@ -402,7 +416,7 @@ function retryButton() {
 
 function productCard(p) {
   const owned = isOwned(p);
-  const link = safeLink(p.link_compra);
+  const link = linkCompra(p.link_compra, p.slug, 'vitrine');
   const src = imgUrl(p.capa_url);
   const href = owned ? `#/p/${encodeURIComponent(p.slug)}` : link;
 
@@ -997,7 +1011,7 @@ async function loadAuthProducts() {
     clear(grid);
     
     data.forEach((p) => {
-      const link = safeLink(p.link_compra);
+      const link = linkCompra(p.link_compra, p.slug, 'tela_login');
       const capa = imgUrl(p.capa_url);
       
       const cover = h('div', { class: 'auth-product-cover' },
