@@ -14,9 +14,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Treino Inteligente">
-<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png?v=6">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32.png?v=6">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icons/icon-192.png?v=6">
+<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32.png?v=7">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icons/icon-192.png?v=7">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,12 +173,13 @@
         <form class="panel" id="addForm" novalidate>
           <h2>Liberar acesso manualmente</h2>
           <div class="inline-form">
-            <label class="field"><span class="field-label">E-mail do aluno</span><input class="field-input" type="email" id="newEmail" placeholder="aluno@exemplo.com" autocomplete="off" required></label>
+            <label class="field"><span class="field-label">E-mail do aluno (digite para buscar)</span><input class="field-input" type="search" id="newEmail" placeholder="Buscar ou adicionar: aluno@exemplo.com" autocomplete="off" list="alunosSugestoes" inputmode="email" required></label><datalist id="alunosSugestoes"></datalist>
             <label class="field"><span class="field-label">Produto</span><select class="field-select" id="newProduto"></select></label>
             <button class="btn btn-primary" id="addBtn" type="submit">Adicionar</button>
           </div>
           <div class="alert" id="addMsg" role="status"></div>
         </form>
+        <div class="muted busca-info" id="buscaInfo" role="status" hidden></div>
         <div class="list" id="alunosList"></div>
       </div>
 

@@ -749,9 +749,30 @@ async function loadAdminAlunos() {
   $('todayCount').textContent = hojeN;
   $('compraCount').textContent = compraN;
 
+  S.adminAcessos = data;
+  S.adminNomeProduto = nomeDe;
+  // sugestões do campo de e-mail: os alunos já cadastrados, sem repetir
+  const sug = $('alunosSugestoes');
+  clear(sug);
+  [...new Set(data.map((a) => a.email))].forEach((e) => sug.append(h('option', { value: e })));
+  renderAlunosLista();
+}
+
+// Mostra a lista filtrada pelo que está digitado no campo de e-mail (busca por e-mail ou produto)
+function renderAlunosLista() {
+  const list = $('alunosList');
+  const data = S.adminAcessos || [];
+  const nomeDe = S.adminNomeProduto || {};
+  clear(list);
   if (!data.length) { list.append(h('div', { class: 'empty' }, 'Nenhum aluno cadastrado.')); return; }
 
-  data.forEach((a) => {
+  const q = norm($('newEmail').value.trim());
+  const achados = q ? data.filter((a) => norm(a.email + ' ' + (nomeDe[a.produto_id] || '')).includes(q)) : data;
+  const info = $('buscaInfo');
+  info.textContent = q ? (achados.length ? `${achados.length} resultado(s) para "${$('newEmail').value.trim()}"` : 'Nenhum aluno encontrado. Para liberar o acesso, complete o e-mail e clique em Adicionar.') : '';
+  info.hidden = !q;
+
+  achados.forEach((a) => {
     const origem = a.origem === 'kiwify' ? h('span', { class: 'tag blue' }, 'Kiwify')
       : a.origem === 'hotmart' ? h('span', { class: 'tag amber' }, 'Hotmart')
       : a.origem === 'admin' ? h('span', { class: 'tag purple' }, 'Admin')
@@ -790,6 +811,7 @@ async function addAcesso(ev) {
 
   if (err) { msg.textContent = 'Erro: ' + err.message; msg.classList.add('show'); return; }
   $('newEmail').value = '';
+  $('buscaInfo').hidden = true;
   msg.textContent = 'Acesso liberado.';
   msg.classList.add('show', 'ok');
   loadAdminAlunos();
@@ -1064,6 +1086,7 @@ function init() {
   $('tabAlunos').addEventListener('click', () => adminTab('alunos'));
   $('tabProdutos').addEventListener('click', () => adminTab('produtos'));
   $('addForm').addEventListener('submit', addAcesso);
+  $('newEmail').addEventListener('input', renderAlunosLista);
   $('prodForm').addEventListener('submit', saveProduto);
   $('pCancel').addEventListener('click', resetProdForm);
   $('pFoto').addEventListener('change', () => {

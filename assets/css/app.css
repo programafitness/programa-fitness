@@ -445,3 +445,4 @@ html:has(.view.active .app-frame:not([hidden])) body { overflow: hidden; }
   background: #fff;
 }
 
+.busca-info { margin: 4px 2px 10px; font-size: 13px; }
