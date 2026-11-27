@@ -60,10 +60,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .marca span { font-size: 13px; color: var(--text-3); }
   .hero h1 {
     font-family: var(--font-title); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(28px, 7.4vw, 46px); line-height: 1.05; letter-spacing: -.01em;
+    font-size: clamp(28px, 7.4vw, 46px); line-height: 1.08; letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .hero h1 .kicker {
+    display: block; margin-bottom: 8px; color: var(--text-2);
+    font-size: .62em; letter-spacing: .02em;
   }
   .hero h1 em { font-style: italic; color: var(--lime); }
-  .hero .lead { margin-top: 16px; color: var(--text-2); font-size: 17px; max-width: 34em; }
+  .hero .lead {
+    margin-top: 18px; color: var(--text-2); font-size: 17px; line-height: 1.6; max-width: 34em;
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty;
+  }
+  .hero .lead b { color: var(--text); }
 
   .preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 22px; }
   .preco .de { color: var(--text-3); font-size: 15px; }
@@ -177,7 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <img src="assets/img/biodiet/logo.webp" alt="" width="52" height="52">
         <div><strong>BioDiet</strong><span>Nutrição &amp; Treino Inteligente</span></div>
       </div>
-      <h1>O treino você já tem.<br>Agora coloque a <em>alimentação</em> no lugar.</h1>
+      <h1><span class="kicker">O treino você já tem.</span>Agora coloque a <em>alimentação</em> no lugar.</h1>
       <p class="lead">Treino sem dieta certa é resultado pela metade. O BioDiet calcula quantas calorias o <b>seu</b> corpo precisa e monta o seu dia de alimentação direto no celular, com horários, trocas de alimentos e lista de compras.</p>
       <div class="preco">
         <span class="por">R$ 27,90</span>
