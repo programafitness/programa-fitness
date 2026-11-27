@@ -79,12 +79,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .btn-ir:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 
-  .celular {
-    justify-self: center; width: min(320px, 82vw); border-radius: 34px; padding: 10px;
-    background: linear-gradient(160deg, #1A3148, #0A1624); border: 1px solid var(--border);
+  /* Imagens de divulgação (fundo claro): cartões arredondados sobre o fundo escuro */
+  .hero-img { justify-self: center; width: 100%; max-width: 560px; }
+  @media (min-width: 860px) { .hero-img { max-width: 440px; } }
+  .hero-img img, .vitrine img {
+    width: 100%; border-radius: var(--r-lg); background: #fff;
     box-shadow: 0 30px 60px rgba(0, 0, 0, .55), 0 0 0 6px rgba(19, 184, 198, .06);
   }
-  .celular img { border-radius: 26px; width: 100%; }
+  .vitrine { margin: 24px auto 0; max-width: 720px; }
+  .vitrine.estreita { max-width: 520px; }
 
   /* Seções */
   section { padding: 44px 0 0; }
@@ -182,9 +185,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <a class="btn-ir" href="#oferta">Quero adicionar o BioDiet ↓</a>
     </div>
-    <div class="celular">
-      <img src="assets/img/biodiet/app-tela.webp" alt="Tela do BioDiet com a meta de calorias do dia, as atividades e a próxima refeição" width="591" height="948">
-    </div>
+    <picture class="hero-img">
+      <source media="(min-width: 860px)" srcset="assets/img/biodiet/apoio-vertical.webp" width="1055" height="1491">
+      <img src="assets/img/biodiet/apoio-horizontal.webp" alt="BioDiet, apoio ao emagrecimento: telas de refeições, atividades e compras no celular" width="1374" height="1145" fetchpriority="high">
+    </picture>
   </div>
 </header>
 
@@ -212,12 +216,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="recurso"><div class="ico" aria-hidden="true">💧</div><h3>Água e lembretes</h3><p>Meta de água e avisos na hora de cada refeição, para manter o ritmo.</p></div>
         <div class="recurso"><div class="ico" aria-hidden="true">🛒</div><h3>Lista de compras pronta</h3><p>Gerada a partir do seu cardápio. É só levar para o mercado.</p></div>
       </div>
+      <figure class="vitrine">
+        <img src="assets/img/biodiet/telas-app.webp" alt="Telas do BioDiet: lista de compras, atividades, cronograma de refeições e painel do dia" width="1374" height="1145" loading="lazy">
+      </figure>
       <div class="pratos" aria-label="Exemplos de pratos do cardápio">
         <figure><img src="assets/img/biodiet/panqueca-de-banana-e-aveia.webp" alt="" width="256" height="256" loading="lazy"><figcaption>Panqueca de banana e aveia</figcaption></figure>
         <figure><img src="assets/img/biodiet/peito-de-frango-grelhado.webp" alt="" width="256" height="256" loading="lazy"><figcaption>Frango grelhado</figcaption></figure>
         <figure><img src="assets/img/biodiet/salmao-grelhado.webp" alt="" width="256" height="256" loading="lazy"><figcaption>Salmão grelhado</figcaption></figure>
         <figure><img src="assets/img/biodiet/shake-de-whey-com-banana.webp" alt="" width="256" height="256" loading="lazy"><figcaption>Shake de whey com banana</figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="titulo">10 funções para <span>você emagrecer</span></h2>
+      <figure class="vitrine estreita">
+        <img src="assets/img/biodiet/funcoes.webp" alt="Funções do BioDiet: meta segura até o fim, veja quanto falta, histórico de peso, cardápio sob medida, sua semana num toque, água sempre em dia, hábitos em sequência, medalhas por conquista, lembretes no celular e lista de compras pronta" width="1122" height="1402" loading="lazy">
+      </figure>
     </div>
   </section>
 
